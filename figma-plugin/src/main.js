@@ -251,6 +251,15 @@ function figMedia(node, s, val, dev, label, ops, warn, content, key) {
       else if (x.parent && holds(x.parent)) ops.push({ op: 'hide', node: x });
     }
   }
+  // fill 로 칸 자체를 채우면 모서리가 칸의 값(0)이 돼요 — 둥근 모양을 안쪽 Mask 가 맡던 칸(히어로 연사 셋째 칸 r 9.6)은 그 값을 칸으로 옮겨요
+  if (f.fill && 'cornerRadius' in img && img.cornerRadius === 0) {
+    ALL = true;
+    const rOf = (c) => [c].concat('children' in c ? findAll(c, () => true) : []).filter((x) => typeof x.cornerRadius === 'number' && x.cornerRadius > 0 && x.width >= c.width - 1 && x.height >= c.height - 1).map((x) => x.cornerRadius);
+    let rs = rOf(img);
+    if (!rs.length && f.row && img.parent) rs = img.parent.children.filter((c) => clean(c.name) === clean(img.name)).flatMap(rOf); // 같은 줄 다른 칸 값(첫 칸은 Mask 가 없음)
+    ALL = false;
+    if (rs.length) ops.push({ op: 'radius', node: img, px: Math.max(...rs) });
+  }
   ops.push({ op: m.kind === 'video' ? 'video' : 'image', node: img, src: m.src, css: m.css });
 }
 /** 아이콘 인스턴스 하나 (크기 한도 안 · 맨 바깥) */
