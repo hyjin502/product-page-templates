@@ -1,11 +1,15 @@
-{% set bg = bgColor | hdsBg %}{% set tc = titleColor | hdsText %}
-<section class="mh-faq{% if bg and (bg | lower) in ['#ffffff', '#ffffffff'] %} mh-faq--white{% endif %}"{% if bg %} style="background: {{ bg }}"{% endif %}>
+{% set bg = bgColor | hdsBg %}{% set tc = titleColor | hdsText %}{% set num = look == 'numbered' %}{% set ac = accentColor | hdsColor %}
+<section class="mh-faq{% if num %} mh-faq--num{% endif %}{% if bg and (bg | lower) in ['#ffffff', '#ffffffff'] %} mh-faq--white{% endif %}" style="{% if bg %}background: {{ bg }};{% endif %}{% if num and ac %} --mh-faq-ac: {{ ac }}; --mh-faq-on: {{ accentColor | hdsOn }};{% endif %}">
   <h2 class="mh-h mh-h--center mh-faq__title"{% if tc %} style="color: {{ tc }}"{% endif %}>{{ title | rt }}</h2>
 {% if items.length %}
   <div class="mh-faq__list">
 {% for it in items %}
-    <details class="mh-faq__item"{% if it.open %} open{% endif %}>
+    <details class="mh-faq__item"{% if num %} name="mh-faq"{% endif %}{% if it.open %} open{% endif %}>
+{% if num %}
+      <summary class="mh-faq__q"><b class="mh-faq__no">{{ '0' if loop.index < 10 }}{{ loop.index }}</b><span>{{ it.q | replace(r/^\s*Q\.\s*/, '') }}</span><i class="mh-faq__pm" aria-hidden="true"></i></summary>
+{% else %}
       <summary class="mh-faq__q"><span>{{ it.q }}</span>{{ 'hds-chevron-right' | icon }}</summary>
+{% endif %}
 {% if it.a or it.link %}
       <div class="mh-faq__a">
 {% if it.a %}

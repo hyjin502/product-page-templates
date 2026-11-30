@@ -4,7 +4,7 @@
   "layout": "faq",
   "label": "FAQ",
   "order": 9,
-  "when": "자주 묻는 질문 — 눌러서 펼치는 질문 목록(답변 아래 「자세히보기」 링크 선택)",
+  "when": "자주 묻는 질문 — 눌러서 펼치는 질문 목록(답변 아래 「자세히보기」 링크 선택) · 스타일 기본/번호형 Q&A",
   "figma": {
     "pc": "896:3652",
     "mo": "896:3653",
@@ -12,6 +12,24 @@
   },
   "body": 860,
   "slots": {
+    "look": {
+      "type": "enum",
+      "values": [
+        "basic",
+        "numbered"
+      ],
+      "labels": {
+        "basic": "기본",
+        "numbered": "번호형 Q&A"
+      },
+      "default": "basic",
+      "extract": false,
+      "label": "스타일",
+      "note": "번호형 = 큰 번호 · +/− 버튼 · 답변 **굵게** 를 강조 색 형광펜으로 · 하나를 펼치면 나머지는 닫혀요(Figma 시안 없음 — 제안안)",
+      "fig": {
+        "skip": true
+      }
+    },
     "title": {
       "type": "richtext",
       "extract": false,
@@ -50,6 +68,19 @@
       "note": "흰색이면 질문 칸이 회색(bg-page)이 돼요",
       "fig": {
         "bg": true
+      }
+    },
+    "accentColor": {
+      "type": "color",
+      "palette": "700",
+      "extract": false,
+      "label": "강조 색",
+      "note": "번호형에서 번호 · +/− 버튼 · 답변 굵은 글씨 형광펜 · 「포인트」 = 페이지 포인트 컬러(시안대로면 blue/700)",
+      "optional": true,
+      "point": true,
+      "pointFallback": "blue/700",
+      "fig": {
+        "skip": true
       }
     },
     "items": {
