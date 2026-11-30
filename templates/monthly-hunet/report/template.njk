@@ -9,12 +9,11 @@
       <div class="mh-report__shots">
         <ul class="mh-report__list">
 {% for it in images %}
-          <li class="mh-report__shot" data-pick-item="images:{{ loop.index0 }}:image">{% if it.image and it.image.src %}<img src="{{ it.image.src }}" alt="{{ it.image.alt or '' }}">{% endif %}</li>
+          <li class="mh-report__shot" data-pick-item="images:{{ loop.index0 }}:image">{% if it.image and it.image.src %}<img src="{{ it.image.src }}" alt="{{ it.image.alt or '' }}">{% endif %}<span class="mh-report__fade" aria-hidden="true"></span>{% if showLock %}<span class="mh-report__lock mh-report__lock--each" aria-hidden="true"{% if lc %} style="background: {{ lc }}; color: {{ lockColor | hdsOn }}"{% endif %}>{{ 'hds-lock-01' | icon }}</span>{% endif %}</li>
 {% endfor %}
         </ul>
-        <span class="mh-report__fade" aria-hidden="true"></span>
 {% if showLock %}
-        <span class="mh-report__lock" aria-hidden="true"{% if lc %} style="background: {{ lc }}; color: {{ lockColor | hdsOn }}"{% endif %}>{{ 'hds-lock-01' | icon }}</span>
+        <span class="mh-report__lock mh-report__lock--one" aria-hidden="true"{% if lc %} style="background: {{ lc }}; color: {{ lockColor | hdsOn }}"{% endif %}>{{ 'hds-lock-01' | icon }}</span>
 {% endif %}
       </div>
 {% endif %}

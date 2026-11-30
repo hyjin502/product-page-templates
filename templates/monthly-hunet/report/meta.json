@@ -4,10 +4,10 @@
   "layout": "report",
   "label": "리포트",
   "order": 10,
-  "when": "신청자 혜택 리포트 — 흐리게 가린 리포트 미리보기 3장 + 자물쇠 + 안내 문구 + 신청 버튼",
+  "when": "신청자 혜택 리포트 — 흐리게 가린 리포트 미리보기 3장(MO 2장 세로) + 자물쇠 + 안내 문구 + 신청 버튼",
   "figma": {
     "pc": "900:4208",
-    "mo": null,
+    "mo": "913:678",
     "tb": null
   },
   "body": 1200,
@@ -44,7 +44,7 @@
       "label": "리포트 미리보기",
       "min": 0,
       "max": 3,
-      "note": "위에서 아래로 흰색으로 흐려져요(시안 고정)",
+      "note": "위에서 아래로 흐려져요(시안 고정) · MO 는 처음 2장을 세로로",
       "item": {
         "image": {
           "type": "image",
@@ -55,7 +55,20 @@
       },
       "fig": {
         "items": "content",
-        "itemLike": "image"
+        "itemLike": "image",
+        "mo": {
+          "max": 2,
+          "peers": [
+            [
+              "Rectangle 3",
+              "Frame 2147239022"
+            ],
+            [
+              "Rectangle 4",
+              "Frame 2147239023"
+            ]
+          ]
+        }
       }
     },
     "showLock": {
@@ -66,7 +79,13 @@
       "fig": {
         "off": [
           "Frame 2147239022"
-        ]
+        ],
+        "mo": {
+          "off": [
+            "Frame 2147239022",
+            "Frame 2147239023"
+          ]
+        }
       }
     },
     "lockColor": {
@@ -80,7 +99,15 @@
       "note": "「포인트」 = 페이지 포인트 컬러(시안대로면 violet/700)",
       "fig": {
         "paint": "fill",
-        "layer": "Frame 2147239022"
+        "layer": "Frame 2147239022",
+        "mo": {
+          "also": [
+            {
+              "paint": "fill",
+              "layer": "Frame 2147239023"
+            }
+          ]
+        }
       }
     },
     "desc": {

@@ -13,6 +13,7 @@
   background: linear-gradient(180deg, color-mix(in srgb, var(--mh-rp-bg) 30%, transparent) 1.3%, var(--mh-rp-bg) 57.7%); }
 .mh-report__lock { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; padding: 8px; border-radius: 8px; background: var(--violet-700, #6541f2); color: #fff; }
 .mh-report__lock svg { width: 24px; height: 24px; }
+.mh-report__lock--each { display: none; } /* 사진마다 자물쇠 = MO 만 */
 .mh-report__desc { margin: 0; font-size: 16px; line-height: 1.6; letter-spacing: var(--tracking-tight); color: var(--t-80); text-align: center; }
 .mh-report__btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 60px; padding: 0 40px; border-radius: 4px;
   background: var(--btn-bg, var(--btn-neutral)); color: var(--btn-fg, #fff); font-size: 18px; font-weight: 700; line-height: 1.6; letter-spacing: var(--tracking-tight); text-decoration: none; white-space: nowrap; }
@@ -25,15 +26,16 @@
   .mh-report__list { gap: 16px; }
 }
 
-/* MO — Figma 시안 없음 · 제안값: 위 64 · 아래 80 · 양옆 16 · 제목 24 ↔ 내용 32 · 미리보기 3장 한 줄(사이 8) · 안내 14 · 버튼 전체 폭 56 · 16 */
+/* MO — Figma 913:678 · 위아래 72 · 양옆 16 · 제목 28 ↔ 내용 48 · 미리보기 세로로(사이 4 · 처음 2장 — Figma MO 는 셋째 사진을 숨겨 둠)
+   사진마다 흐림 + 가운데 자물쇠 · 미리보기 ↔ 안내 ↔ 버튼 20 · 안내 16 · 버튼 전체 폭 60 · 16 bold */
 @media (max-width: 767px) {
-  .mh-report { padding: 64px 16px 80px; }
-  .mh-report__body { gap: 32px; }
-  .mh-report__title { font-size: 24px; }
-  .mh-report__main { gap: 16px; }
-  .mh-report__list { gap: 8px; }
-  .mh-report__lock { padding: 6px; }
-  .mh-report__lock svg { width: 20px; height: 20px; }
-  .mh-report__desc { font-size: 14px; }
-  .mh-report__btn { width: 100%; height: 56px; padding: 0 20px; font-size: 16px; white-space: normal; text-align: center; }
+  .mh-report { padding: 72px 16px; }
+  .mh-report__body { gap: 48px; }
+  .mh-report__title { font-size: 28px; }
+  .mh-report__list { flex-direction: column; gap: 4px; }
+  .mh-report__shot { flex: none; width: 100%; }
+  .mh-report__shot:nth-child(n+3) { display: none; }
+  .mh-report__lock--one { display: none; }
+  .mh-report__lock--each { display: flex; }
+  .mh-report__btn { width: 100%; padding: 0 20px; font-size: 16px; white-space: normal; text-align: center; }
 }
