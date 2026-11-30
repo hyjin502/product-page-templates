@@ -228,7 +228,13 @@
           "fig": {
             "layer": "프로필1",
             "nth": 1,
-            "img": -1
+            "img": -1,
+            "hideEmpty": {
+              "unless": [
+                "name2",
+                "org2"
+              ]
+            }
           }
         },
         "org2": {
