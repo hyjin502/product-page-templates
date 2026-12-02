@@ -48,7 +48,7 @@
 {% endif %}
 {# 점 목록 — 줄마다 앞에 • (MO 문구가 따로 있으면 PC · MO 두 벌) #}
 {% for pt in [[s.points, ('only-pc' if s.pointsMo else '')], [s.pointsMo, 'only-mo']] %}{% if pt[0] %}
-        <p class="mh-agenda__desc mh-agenda__points {{ pt[1] }}">{% for l in pt[0].split('\n') %}{% set l = l | trim | replace(r/^•\s*/, '') %}{% if l %}<span>•{{ l | rt }}</span>{% endif %}{% endfor %}</p>
+        <p class="mh-agenda__desc mh-agenda__points {{ pt[1] }}">{% for l in pt[0].split('\n') %}{% set l = l | trim | replace(r/^•\s*/, '') %}{% if l %}<span>{% if not (l.startsWith('- ') or l.startsWith('– ')) %}•{% endif %}{{ l | rt }}</span>{% endif %}{% endfor %}</p>
 {% endif %}{% endfor %}
       </div>
 {# 강의자 1~2명 — PC 는 옆으로, MO 는 아래로 쌓아요 #}

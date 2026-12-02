@@ -21,13 +21,18 @@
     }
   ],
   "showLock": true,
-  "desc": "월간휴넷을 신청하신 분들께는 2027년 교육 방향을 살펴보실 수 있도록 휴넷 에듀트렌드 리포트를 무료로 드립니다.",
+  "desc": {
+    "pc": "",
+    "mo": "2027년 교육 방향을 살펴보실 수 있도록\n휴넷 에듀트렌드 리포트를 무료로 드립니다."
+  },
   "ctas": [
     {
       "label": "신청하고 「2027년 에듀트렌드 리포트」 받기",
       "href": "#",
-      "color": "interaction/button-neutral",
+      "color": "static/black",
       "icon": "chevron-right"
     }
-  ]
+  ],
+  "look": "stack",
+  "bgColor": "#F7F7F8"
 }

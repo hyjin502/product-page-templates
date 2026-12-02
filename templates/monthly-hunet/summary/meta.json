@@ -44,9 +44,38 @@
           "items": "2단"
         },
         "mo": {
-          "items": "Frame 2147239019"
+          "items": "Frame 2147239019",
+          "unlessFilled": "paragraphsMo"
         }
       }
+    },
+    "paragraphsMo": {
+      "type": "list",
+      "extract": false,
+      "label": "MO 문단 (따로 쓰기)",
+      "min": 0,
+      "max": 8,
+      "item": {
+        "text": {
+          "type": "richtext",
+          "label": "문단",
+          "note": "엔터로 줄바꿈",
+          "fig": {
+            "self": true
+          }
+        }
+      },
+      "note": "비우면 PC 문단을 그대로 써요 · MO 문구를 줄여 쓸 때(2027년 1월호 완성본처럼 문단 수가 달라도 돼요)",
+      "fig": {
+        "pc": {
+          "skip": true
+        },
+        "mo": {
+          "items": "Frame 2147239019",
+          "ifFilled": true
+        }
+      },
+      "optional": true
     }
   }
 }

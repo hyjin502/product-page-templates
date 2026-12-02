@@ -125,7 +125,7 @@ function neededImages(page, devices) {
 /* ---------- fig: 자리로 찾기 — 레이어 이름이 문구라서 바뀌는 페이지 템플릿(월간휴넷)용. meta 슬롯의 "fig"
    at: 이 이름의 레이어 안에서(atNth 번째) · layer: 이 이름의 레이어(nth 번째) · text: 그 안 n 번째 글자 레이어(기본 0)
    like: 이름이 이 글자로 시작하는 글자 레이어만 · first: 그 안 첫 번째로 보이는 레이어 · lines: 줄마다 글자 레이어 하나씩(남는 레이어는 숨김) · self: 목록 항목 자신이 글자 레이어
-   items: 이 이름 레이어의 바로 아래 자식 = 목록 항목("." = 섹션 자신 · itemsNth · from: 앞에서 n 개 건너뜀 · deep: 손자 · item: 그중 이 이름만 · itemLike: 이름이 이 글자로 시작하는 것만 · reverse: 거꾸로 · tail: 뒤쪽 값부터 · max: 앞에서 n 칸만 · peers: [[항목마다 같이 숨길 레이어]]) · hideEmpty: { unless: [칸] } 사진이 비면 그 레이어(칸만 든 묶음이면 묶음째) 숨김 · img: n 번째 이미지(-1 = 마지막, 위에 그려진 것) · row: [칸 이름들] 사진 줄을 오른쪽부터 채움 · fill: 그 레이어 자체를 이미지로 채움(안은 숨김)
+   items: 이 이름 레이어의 바로 아래 자식 = 목록 항목("." = 섹션 자신 · itemsNth · from: 앞에서 n 개 건너뜀 · deep: 손자 · item: 그중 이 이름만 · itemLike: 이름이 이 글자로 시작하는 것만 · reverse: 거꾸로 · order: [Figma 칸 번호] 값 순서대로 · tail: 뒤쪽 값부터 · max: 앞에서 n 칸만 · peers: [[항목마다 같이 숨길 레이어]]) · hideEmpty: { unless: [칸] } 사진이 비면 그 레이어(칸만 든 묶음이면 묶음째) 숨김 · img: n 번째 이미지(-1 = 마지막, 위에 그려진 것) · row: [칸 이름들] 사진 줄을 오른쪽부터 채움 · fill: 그 레이어 자체를 이미지로 채움(안은 숨김)
    byCount: { 글자 레이어 수: 번호 } 항목 구성마다 다른 번호 · text 음수 = 뒤에서 · missing: Figma 에 없는 칸(값이 있으면 알림) · off: [레이어] 켜고 끄기가 꺼지면 숨김 · vis: { 값: [레이어] } 고른 값만 보임(when) · noCss: CSS 배경 프리셋이면 원본 그대로 · paint button|gradient · also: [같은 색 칠할 다른 자리]
    append: { size, style, lh, gap } — 칸이 없는 문구를 마지막 글자 레이어 뒤 새 문단으로 · bg · paint · tint · map: 색 슬롯(figColor) · accent: **굵게** 칠할 색을 이 칸 값으로 · format: "{live} ({channel})" · "{headingMo|heading}"(앞이 비면 뒤) · pc / mo: 기기마다 덮어쓰기 · skip: 그 기기엔 없음 */
 const figOf = (s, dev) => { const f = Object.assign({}, s.fig, s.fig[dev] || {}); return f.skip ? null : f; };
@@ -182,7 +182,7 @@ function figText(node, s, kind, val, content, dev, has, diff, label, ops, warn) 
   if (!base) { if (has && diff) warn(label + ': 레이어를 못 찾았어요'); return; }
   let str = pickDev(val, dev);
   if (f.format) str = f.format.replace(/\{([\w|]+)\}/g, (_, ks) => ks.split('|').map((k) => pickDev(content[k], dev)).find((x) => x != null && x !== '') || '').replace(/\s*\(\s*\)/g, '').replace(/\*\*\s*\*\*/g, '').trim(); // {a|b} = a, 비면 b · 빈 「**…**」·「()」는 지워요
-  if (f.bullet && str) str = String(str).split('\n').map((l) => l.trim().replace(/^•\s*/, '')).filter(Boolean).map((l) => f.bullet + l).join('\n'); // bullet: 줄마다 앞에 붙는 글자(아젠다 점 목록)
+  if (f.bullet && str) str = String(str).split('\n').map((l) => l.trim().replace(/^•\s*/, '')).filter(Boolean).map((l) => (/^[-–]\s/.test(l) ? l : f.bullet + l)).join('\n'); // bullet: 줄마다 앞에 붙는 글자(아젠다 점 목록) · 「- 」로 시작하는 줄은 그대로(1월호 완성본)
   if (f.unless && Object.entries(f.unless).some(([k2, v2]) => content[k2] === v2)) return; // unless: { 칸: 값 } 그 값이면 건드리지 않아요
   if (f.cells) { figCells(base, str, label, ops, warn); return; }
   if (f.head != null) { // head: 그림 칸 안 글자만 있는 묶음(제목 · 작은 글)의 n 번째 글자
@@ -353,7 +353,7 @@ function plan(root, v, content, dev, warn) {
         const F = figOf(s, dev);
         if (F && F.missing) { if (has && diff && val != null && val !== '') warn(label + ': Figma 시안에 이 칸이 없어 넣지 못했어요'); continue; } // missing: Figma 에 자리가 없는 칸
         if (kind.type === 'toggle' && s.fig.off !== undefined) { // off: 꺼지면 이 이름 레이어들을 숨겨요
-          if (F && val === false) for (const nm of F.off) { const b = figBase(node, { layer: nm }); if (b) ops.push({ op: 'hide', node: b }); }
+          if (F && val === false) for (const nm of F.off) { const b = figBase(node, typeof nm === 'string' ? { layer: nm } : nm); if (b) ops.push({ op: 'hide', node: b }); }
           continue;
         }
         if (kind.type === 'enum' && s.fig.vis) { // vis: { 값: [보일 레이어] } — 고른 값의 레이어만 보이고 나머지는 숨김 · when: 이 켜고 끄기가 꺼져 있으면 건드리지 않음
@@ -378,12 +378,15 @@ function plan(root, v, content, dev, warn) {
         else if (kind.type === 'list' && Array.isArray(val)) {
           const f = figOf(s, dev);
           if (!f) continue;
+          if (f.unlessFilled && (content[f.unlessFilled] || []).length) continue; // unlessFilled: 이 칸(MO 따로 쓴 목록)이 차 있으면 그쪽이 넣어요
+          if (f.ifFilled && !val.length) continue; // ifFilled: 비어 있으면 건드리지 않아요(MO 문단 따로 쓰기 — 비면 PC 문단)
           const box = f.items === '.' ? node : figBase(node, { at: f.items, atNth: f.itemsNth });
           let items = box && 'children' in box ? box.children.slice(f.from || 0) : [];
           if (f.deep) items = items.flatMap((r) => ('children' in r ? r.children.slice() : []));
           if (f.item) items = items.filter((n) => clean(n.name) === f.item);
           if (f.itemLike) items = items.filter((n) => clean(n.name).startsWith(f.itemLike)); // itemLike: 이름이 이 글자로 시작하는 자식만(리포트 image 4·5·6 — 위에 겹친 그라데이션 칸은 빼고)
           if (f.reverse) items.reverse();
+          if (f.order) items = f.order.map((i) => items[i]).filter(Boolean); // order: 값 순서 → Figma 칸 번호(리포트 겹친 문서 — Figma 는 왼쪽 · 오른쪽 · 가운데 순서로 쌓여 있어요)
           if (f.max) items = items.slice(0, f.max); // max: 앞에서 이 수만 쓰고 나머지 칸은 숨김(리포트 MO — 셋째 사진은 Figma 에서도 숨김)
           const list = f.tail ? val.slice(-items.length) : val; // tail: Figma 칸이 적으면 뒤쪽 값부터(MO 는 마지막 버튼만)
           if (!items.length) { if (diff) warn(label + ': 목록 항목을 못 찾았어요'); continue; }

@@ -1,4 +1,4 @@
-/* PC — Figma 세트 900:4208 · 흰 바탕(bgColor) · 위아래 120 · 본문 1200 · 제목 32 bold ↔ 내용 60
+/* 나란히(look=basic · 예전 시안 — 2026-12 Figma 900:4208 이 겹친 문서로 바뀜) PC · 흰 바탕(bgColor) · 위아래 120 · 본문 1200 · 제목 32 bold ↔ 내용 60
    미리보기 3장(384×216 · 사이 24) 위에 위→아래 흰색 그라데이션(30% → 57.7% 지점부터 바탕색) · 가운데 자물쇠(40 · violet/700 · 둥근 8 · 아이콘 24 흰색)
    미리보기 ↔ 안내 문구 ↔ 버튼 사이 20 · 안내 16 black-80 가운데 · 버튼 = action button lg(60 · 좌우 40 · 둥근 4 · 18 bold · button-neutral · 꺾쇠) */
 .mh-report { --mh-rp-bg: var(--bg-surface, #fff); display: flex; justify-content: center; padding: 120px var(--container-pad); background: var(--mh-rp-bg); }
@@ -26,7 +26,7 @@
   .mh-report__list { gap: 16px; }
 }
 
-/* MO — Figma 913:678 · 위아래 72 · 양옆 16 · 제목 28 ↔ 내용 48 · 미리보기 세로로(사이 4 · 처음 2장 — Figma MO 는 셋째 사진을 숨겨 둠)
+/* 나란히 MO — 예전 Figma 913:678 · 위아래 72 · 양옆 16 · 제목 28 ↔ 내용 48 · 미리보기 세로로(사이 4 · 처음 2장 — Figma MO 는 셋째 사진을 숨겨 둠)
    사진마다 흐림 + 가운데 자물쇠 · 미리보기 ↔ 안내 ↔ 버튼 20 · 안내 16 · 버튼 전체 폭 60 · 16 bold */
 @media (max-width: 767px) {
   .mh-report { padding: 72px 16px; }
@@ -38,4 +38,55 @@
   .mh-report__lock--one { display: none; }
   .mh-report__lock--each { display: flex; }
   .mh-report__btn { width: 100%; padding: 0 20px; font-size: 16px; white-space: normal; text-align: center; }
+}
+
+.mh-report__veil { display: none; }
+
+/* 겹친 문서(look=stack, 2026-11-30 사용자 요청 「애매해」 · 2026-12-02 디자이너가 시안으로 확정 — Figma 900:4208 / 945:744, 1월 완성본 2025:8936 · 바탕 bg-page · 자물쇠 blue/700 · 버튼 검정)
+   가운데 미리보기 640 을 앞에 크게, 양옆 500 을 ±6° 기울여 뒤에(바깥으로 330) · 흰 바탕 둥근 12 · 그림자
+   미리보기 윗부분(리포트 제목 줄)만 선명하게 두고 아래를 바탕색 막으로 딤드(veil · 5px blur · 20% 까지 투명 → 38% 지점 78% → 66% 지점부터 바탕색 — 2026-11-30 「더 강하게」 뒤 「제목 정도는 보이게」) 자물쇠 72 원형(강조 색 + 옅은 고리 12) · 안내 18 medium */
+.mh-report--stack { --mh-rp-ac: var(--blue-700, #0066ff); overflow: hidden; }
+.mh-report--stack .mh-report__btn { margin-top: 36px; height: auto; padding: 20px 48px; font-size: 16px; } /* 안내 ↔ 버튼 60 (Figma) · action button 패딩 20/48 · 16 bold */
+.mh-report--stack .mh-report__main { gap: 24px; }
+.mh-report--stack .mh-report__shots { height: 400px; }
+.mh-report--stack .mh-report__list { position: relative; display: block; height: 100%; }
+.mh-report--stack .mh-report__shot { position: absolute; left: 50%; top: 0; width: 640px; flex: none; border-radius: 12px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .04), 0 20px 48px rgba(17, 17, 40, .14); }
+.mh-report--stack .mh-report__fade { display: none; }
+.mh-report--stack .mh-report__shot:nth-child(1) { z-index: 1; width: 500px; top: 48px; transform: translateX(calc(-50% - 330px)) rotate(-6deg); }
+.mh-report--stack .mh-report__shot:nth-child(2) { z-index: 3; transform: translateX(-50%); }
+.mh-report--stack .mh-report__shot:nth-child(3) { z-index: 2; width: 500px; top: 48px; transform: translateX(calc(-50% + 330px)) rotate(6deg); }
+.mh-report--n1 .mh-report__shot:nth-child(1) { z-index: 3; width: 640px; top: 0; transform: translateX(-50%); }
+.mh-report--n2 .mh-report__shot:nth-child(1) { transform: translateX(calc(-50% - 170px)) rotate(-4deg); }
+.mh-report--n2 .mh-report__shot:nth-child(2) { transform: translateX(calc(-50% + 120px)); }
+.mh-report--stack .mh-report__veil { display: block; position: absolute; z-index: 4; left: 50%; width: 100vw; transform: translateX(-50%); top: -24px; bottom: -1px; pointer-events: none;
+  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+  background: linear-gradient(180deg, transparent 0%, transparent 20%, color-mix(in srgb, var(--mh-rp-bg) 78%, transparent) 38%, var(--mh-rp-bg) 66%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 18%, #000 34%); mask-image: linear-gradient(180deg, transparent 18%, #000 34%); }
+.mh-report--stack .mh-report__lock--one { z-index: 5; top: 66%; padding: 0; width: 72px; height: 72px; align-items: center; justify-content: center; border-radius: 50%;
+  background: var(--mh-rp-ac); box-shadow: 0 0 0 12px color-mix(in srgb, var(--mh-rp-ac) 16%, transparent), 0 12px 32px color-mix(in srgb, var(--mh-rp-ac) 40%, transparent); }
+.mh-report--stack .mh-report__lock--one svg { width: 32px; height: 32px; }
+.mh-report--stack .mh-report__desc { font-size: 18px; font-weight: 400; color: var(--t-80); }
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .mh-report--stack .mh-report__shots { height: 330px; }
+  .mh-report--stack .mh-report__shot { width: 520px; }
+  .mh-report--stack .mh-report__shot:nth-child(1), .mh-report--stack .mh-report__shot:nth-child(3) { width: 400px; top: 40px; }
+  .mh-report--stack .mh-report__shot:nth-child(1) { transform: translateX(calc(-50% - 250px)) rotate(-6deg); }
+  .mh-report--stack .mh-report__shot:nth-child(3) { transform: translateX(calc(-50% + 250px)) rotate(6deg); }
+}
+@media (max-width: 767px) {
+  .mh-report--stack .mh-report__shots { height: 190px; overflow: visible; }
+  .mh-report--stack .mh-report__list { display: block; }
+  .mh-report--stack .mh-report__shot, .mh-report--stack .mh-report__shot:nth-child(n+3) { display: block; width: 280px; }
+  .mh-report--stack .mh-report__shot:nth-child(1), .mh-report--stack .mh-report__shot:nth-child(3) { width: 200px; top: 28px; }
+  .mh-report--stack .mh-report__shot:nth-child(1) { transform: translateX(calc(-50% - 100px)) rotate(-6deg); }
+  .mh-report--stack .mh-report__shot:nth-child(3) { transform: translateX(calc(-50% + 100px)) rotate(6deg); }
+  .mh-report--n1 .mh-report__shot:nth-child(1) { width: 280px; top: 0; transform: translateX(-50%); }
+  .mh-report--stack .mh-report__lock--each { display: none; }
+  .mh-report--stack .mh-report__veil { top: 0; background: linear-gradient(180deg, transparent 0%, transparent 26%, color-mix(in srgb, var(--mh-rp-bg) 78%, transparent) 46%, var(--mh-rp-bg) 76%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 24%, #000 42%); mask-image: linear-gradient(180deg, transparent 24%, #000 42%); }
+  .mh-report--stack .mh-report__lock--one { display: flex; top: 50%; width: 60px; height: 60px; } /* Figma 945:744 — 60 · 고리 12 · 미리보기 칸 가운데 */
+  .mh-report--stack .mh-report__desc { font-size: 16px; font-weight: 400; }
+  .mh-report--stack .mh-report__btn { margin-top: 20px; padding: 20px 24px; } /* MO 버튼 전체 폭 · 안내 ↔ 버튼 44 */
 }

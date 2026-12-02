@@ -13,7 +13,7 @@
 .mh-agenda__session--short .mh-agenda__heading { font-size: 20px; } /* Figma Session 3 — 소제목·설명이 없는 세션 */
 .mh-agenda__subtitle { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.6; letter-spacing: var(--tracking-tight); }
 .mh-agenda__desc { margin: 0; font-size: 16px; line-height: 1.6; letter-spacing: var(--tracking-tight); color: var(--t-60); }
-.mh-agenda__points span { display: block; } /* 점 목록 — Figma 775:7088 · 설명과 같은 글자 · 줄마다 • · 줄이 넘쳐도 들여쓰기 없음 */
+.mh-agenda__points span { display: block; } /* 점 목록 — Figma 775:7088 · 설명과 같은 글자 · 줄마다 • (「- 」로 시작하는 줄은 그대로 — 2027년 1월호 완성본) · 줄이 넘쳐도 들여쓰기 없음 */
 .mh-agenda__profiles { flex: none; display: flex; justify-content: flex-end; gap: 16px; min-width: 200px; } /* 강의자 2명이면 옆으로 사이 16 (Figma 637:3835) */
 .mh-agenda__session:not(.mh-agenda__session--short) .mh-agenda__profiles { min-height: 221px; }
 .mh-agenda__profile { flex: none; margin: 0; display: flex; flex-direction: column; align-items: flex-end; }

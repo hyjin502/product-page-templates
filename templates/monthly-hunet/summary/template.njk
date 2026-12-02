@@ -1,9 +1,17 @@
 <section class="mh-summary">
   <div class="mh-summary__body">
     <h2 class="mh-summary__title">{{ title | rt }}</h2>
+{% set own = paragraphsMo and paragraphsMo.length %}
 {% if paragraphs.length %}
-    <div class="mh-summary__text">
+    <div class="mh-summary__text{% if own %} only-pc{% endif %}">
 {% for p in paragraphs %}
+      <p>{{ p.text | rt }}</p>
+{% endfor %}
+    </div>
+{% endif %}
+{% if own %}
+    <div class="mh-summary__text only-mo">
+{% for p in paragraphsMo %}
       <p>{{ p.text | rt }}</p>
 {% endfor %}
     </div>
